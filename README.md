@@ -1,114 +1,50 @@
-# IoT-Based Predictive Maintenance System
+# IoT Predictive Maintenance System — Wokwi Demonstration
 
-An IoT-based predictive maintenance design concept focused on monitoring machine operating conditions through vibration, temperature and current sensing.
+This folder contains a newly reconstructed **simulation demonstration** based on the
+available project description and recovered schematic screenshots.
 
-The project combines an original KiCad-based electronic design with a subsequently reconstructed ESP32-C3 simulation to demonstrate sensor monitoring and abnormal-condition alerts.
+## Files
 
-## Project Overview
+- `sketch.ino` — ESP32-C3 demonstration firmware.
+- `diagram.json` — Wokwi virtual circuit.
 
-The system is designed around three monitoring parameters:
+## Simulation components
 
-- **Vibration:** MPU6050 accelerometer and gyroscope.
-- **Temperature:** DHT11 temperature sensor.
-- **Current:** ACS712 current sensor module.
-
-An ESP32-C3 serves as the proposed central controller, while a BC107 transistor-based buzzer circuit provides an audible alert mechanism in the original schematic.
-
-## Hardware Components
-
-| Component | Function |
+| Simulation part | Role |
 |---|---|
 | ESP32-C3 DevKitM-1 | Main controller |
-| MPU6050 | Vibration monitoring |
-| DHT11 | Temperature monitoring |
-| ACS712 module | Current sensing |
-| BC107 transistor | Buzzer switching |
-| Buzzer | Audible indication |
-| Resistors | Supporting circuit elements |
+| MPU6050 | Acceleration-based vibration demonstration |
+| DHT22 | Simulation substitute for the original DHT11 |
+| Potentiometer | Analog-input emulator for the ACS712 output |
+| Buzzer | Virtual alert indicator |
 
-## Original Electronic Design
+## Important scope and accuracy notes
 
-The initial project was developed using KiCad.
+- The original project was a KiCad-based design; no physical prototype was built.
+- The original editable KiCad files and original firmware are unavailable.
+- This firmware and diagram were created later as a reconstruction for portfolio demonstration.
+- Wokwi's DHT22 is used as a substitute for the original DHT11 in this simulation.
+- The potentiometer is only an analog signal emulator. It does not simulate an ACS712 current sensor or measure current.
+- The buzzer is connected directly to a GPIO in this virtual demonstration. This is not a physical driver design and must not be copied to hardware. The original schematic showed a BC107 transistor buzzer stage.
+- Thresholds are demonstration values, not experimentally calibrated machine-fault limits.
+- Simulation output is not evidence of physical testing or real predictive-maintenance performance.
 
-The original design references include:
-- Multi-sensor monitoring architecture.
-- ESP32-C3-based controller arrangement.
-- Transistor-based buzzer switching circuit.
-- Design refinement incorporating feedback and resistor-based current limiting.
+## Run
 
-The original editable KiCad project files are currently unavailable. Recovered schematic screenshots are retained as design references.
+Create a new ESP32-C3 project in Wokwi, replace its `diagram.json` with the supplied file,
+and add `sketch.ino`. Install these Arduino libraries:
 
-## Reconstructed Wokwi Simulation
+- Adafruit MPU6050
+- Adafruit Unified Sensor
+- DHTesp
 
-A separate simulation was developed using ESP32-C3 to demonstrate the monitoring logic.
+Start the simulation and open the Serial Monitor at 115200 baud. Adjust the MPU6050
+and DHT22 controls and turn the potentiometer to observe the demonstration alerts.
 
-**Simulation components:**
-- ESP32-C3 DevKitM-1
-- MPU6050
-- DHT22 (simulation substitute for the original DHT11)
-- Potentiometer (analog signal emulator for the ACS712)
-- Virtual buzzer
+## Thresholds used in this demonstration
 
-**Demonstrated functionality:**
-- Temperature threshold monitoring.
-- Acceleration-based vibration deviation monitoring.
-- Analog input monitoring using a simulated current scale.
-- Combined abnormal-condition detection.
-- Buzzer alert indication.
+- Temperature: 40 °C
+- Acceleration-magnitude deviation from 1 g: 0.35 g
+- Potentiometer-emulated current level: 7 A on a 0–10 A illustrative scale
 
-### Simulation Files
-
-- `sketch.ino` – ESP32-C3 demonstration firmware.
-- `diagram.json` – Wokwi circuit configuration.
-- `libraries.txt` – Required Arduino libraries.
-
-**Wokwi Simulation:** [Open Project](https://wokwi.com/projects/484540149952001025)
-
-## Simulation Thresholds
-
-| Parameter | Demonstration threshold |
-|---|---:|
-| Temperature | 40 °C |
-| Vibration deviation | 0.35 g |
-| Simulated current level | 7 A |
-
-These are demonstration values and have not been experimentally calibrated for any specific machine.
-
-## Project Status and Scope
-
-This project has two distinct stages:
-
-**Original design**
-- KiCad-based electronic design.
-- No physical prototype assembled.
-- No original embedded firmware available.
-
-**Reconstructed simulation**
-- ESP32-C3 firmware developed subsequently.
-- Virtual circuit created in Wokwi.
-- Normal-operation simulation observed.
-- Abnormal-condition testing and validation are ongoing.
-
-The simulation is intended to demonstrate monitoring logic. It does not represent physical hardware validation or actual machine-condition measurements.
-
-## Tools and Technologies
-
-- KiCad
-- Wokwi
-- ESP32-C3
-- Arduino C++
-- I²C communication
-- Embedded Systems
-- IoT Concepts
-
-## Future Scope
-
-- Reconstructing the editable KiCad design.
-- Developing a physical prototype.
-- Sensor calibration and experimental validation.
-- Improving fault-detection logic.
-- Integrating real-time monitoring and data logging.
-
----
-
-**Project Domain:** Embedded Systems | Electronics Design | IoT | Predictive Maintenance
+These are configurable software demonstration thresholds, not validated operating limits.
